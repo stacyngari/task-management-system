@@ -4,21 +4,14 @@ from task_manager.validation import (
     validate_due_date
 )
 
-
 def add_task(tasks, title, description, due_date):
-    valid, message = validate_task_title(title)
-    if not valid:
-        print(message)
-        return
+    try:
+        validate_task_title(title)
+        validate_task_description(description)
+        validate_due_date(due_date)
 
-    valid, message = validate_task_description(description)
-    if not valid:
-        print(message)
-        return
-
-    valid, message = validate_due_date(due_date)
-    if not valid:
-        print(message)
+    except ValueError as error:
+        print(error)
         return
 
     task = {
@@ -61,16 +54,13 @@ def view_pending_tasks(tasks):
     if not found:
         print("No pending tasks.")
 
-
 def calculate_progress(tasks):
     total_tasks = len(tasks)
 
     if total_tasks == 0:
-        print("No tasks available.")
-        return
+        return 0.0
 
     completed_tasks = sum(1 for task in tasks if task["completed"])
     progress = (completed_tasks / total_tasks) * 100
 
-    print(f"Progress: {progress:.2f}%")
-    print(f"Completed: {completed_tasks}/{total_tasks}")
+    return progress
